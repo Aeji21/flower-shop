@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receipt - Wendy's Flower Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      margin: 0;
+      padding: 0;
+      background-color: #F5F5DC;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      background-color: #8B0000;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      font-family: 'Montserrat', sans-serif; /* More professional */
+      letter-spacing: 2px;
+    }
+
+    /* Receipt Container */
+    .receipt-container {
+      width: 80%;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 25px;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .receipt-container h2 {
+      text-align: center;
+      font-size: 1.8em;
+      color: #8B0000;
+      margin-bottom: 20px;
+      font-family: 'Lora', serif;
+    }
+
+    .receipt-items {
+      margin-bottom: 20px;
+    }
+
+    .receipt-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px dashed #ccc;
+    }
+
+    .receipt-item h3 {
+      font-size: 1em;
+      font-weight: 500;
+    }
+
+    .receipt-item span {
+      font-weight: 600;
+    }
+
+    /* Delivery Details */
+    .delivery-info {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fdf2f2;
+      border-radius: 8px;
+      border: 1px solid #f5c2c2;
+      font-size: 0.95em;
+      color: #444;
+    }
+
+    /* Footer */
+    .receipt-footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 0.9em;
+      color: #555;
+    }
+
+    .receipt-footer strong {
+      color: #8B0000;
+    }
+
+    /* Falling Flowers Animation */
+    .flower {
+      position: fixed;
+      top: -50px;
+      font-size: 20px;
+      animation: fall linear forwards;
+      z-index: 1;
+      opacity: 0.9;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.7;
+      }
+    }
+
+    .home-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #8B0000;
+  color: white;
+  font-size: 1em;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.home-button:hover {
+  background-color: #B22222;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BEN IBE FLOWERS</h1>
+  </header>
+
+  <div class="receipt-container">
+    <h2>Purchase Receipt</h2>
+
+    <div class="receipt-items" id="receipt-items">
+      <!-- Items will be loaded here -->
+    </div>
+
+    <div id="delivery-info" class="delivery-info" style="display: none;">
+      <h3>Delivery Details</h3>
+      <p><strong>Date:</strong> <span id="d-date"></span></p>
+      <p><strong>Time:</strong> <span id="d-time"></span></p>
+      <p><strong>Address:</strong> <span id="d-address"></span></p>
+    </div>
+
+    <div class="receipt-footer">
+      Thank you for shopping with <strong>Ben Ibe Flowers</strong>!<br>
+      Visit us again soon.
+      <br><br>
+<a href="index.html" class="home-button">🏠 Back to Home</a>
+
+    </div>
+  </div>
+
+  <script>
+    // Load order from localStorage
+    const order = JSON.parse(localStorage.getItem('order')) || [];
+    const delivery = JSON.parse(localStorage.getItem('delivery')) || null;
+    const container = document.getElementById('receipt-items');
+    let total = 0;
+
+    if (order.length === 0) {
+      container.innerHTML = "<p>No items found in your order.</p>";
+    } else {
+      order.forEach(item => {
+        const row = document.createElement("div");
+        row.classList.add("receipt-item");
+        row.innerHTML = `<h3>${item.name}</h3><span>₱${item.price}</span>`;
+        container.appendChild(row);
+        total += item.price;
+      });
+
+      // Add total row
+      const totalRow = document.createElement("div");
+      totalRow.classList.add("receipt-item");
+      totalRow.innerHTML = `<h3><strong>Total</strong></h3><span><strong>₱${total}</strong></span>`;
+      container.appendChild(totalRow);
+    }
+
+    // Show delivery details if available
+    if (delivery) {
+      document.getElementById("delivery-info").style.display = "block";
+      document.getElementById("d-date").innerText = delivery.date || "";
+      document.getElementById("d-time").innerText = delivery.time || "";
+      document.getElementById("d-address").innerText = delivery.address || "";
+    }
+
+    // Clear saved order and delivery after showing
+    localStorage.removeItem('order');
+    localStorage.removeItem('delivery');
+
+    // Falling flowers generator
+    const flowers = ["🌸", "🌹", "🌼", "💮"];
+    setInterval(() => {
+      const flower = document.createElement("div");
+      flower.classList.add("flower");
+      flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+      flower.style.left = Math.random() * window.innerWidth + "px";
+      flower.style.animationDuration = (Math.random() * 5 + 5) + "s";
+      document.body.appendChild(flower);
+
+      setTimeout(() => {
+        flower.remove();
+      }, 10000);
+    }, 800);
+
+
+function saveOrderAndDelivery() {
+  // Example: order is already saved in localStorage
+  let order = JSON.parse(localStorage.getItem('order')) || [];
+
+  // Collect delivery form values
+  const date = document.getElementById("delivery-date").value;
+  const time = document.getElementById("delivery-time").value;
+  const address = document.getElementById("delivery-address").value;
+
+  // Save delivery info in localStorage
+  const delivery = { date, time, address };
+  localStorage.setItem("delivery", JSON.stringify(delivery));
+
+  // Redirect to receipt
+  window.location.href = "receipt.html";
+}
+
+
+  </script>
+</body>
+</html>

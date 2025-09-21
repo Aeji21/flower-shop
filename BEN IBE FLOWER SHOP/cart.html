@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEN IBE FLOWERS</title>
+   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap" rel="stylesheet">
+  <style>
+    /* Basic Reset */
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      margin: 0;
+      padding: 0;
+      background-color: #F5F5DC;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      background-color: #8B0000;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      font-family: 'Montserrat', sans-serif; /* More professional */
+      letter-spacing: 2px;
+    }
+
+    /* Cart Container */
+    .cart-container {
+      width: 50%;
+      margin: 50px auto;
+      background-color: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      border: 1px solid #ddd;
+    }
+
+    /* Cart Items */
+    .cart-items {
+      padding: 10px 0;
+      border-bottom: 1px dashed #ddd;
+      margin-bottom: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-item h3 {
+      font-size: 1.2em;
+      margin: 0;
+      width: 30%;
+    }
+
+    .cart-item p {
+      margin: 0;
+      font-size: 1em;
+      width: 20%;
+      text-align: right;
+    }
+
+    .cart-item .quantity {
+      display: flex;
+      align-items: center;
+      width: 30%;
+      justify-content: center;
+    }
+
+    .cart-item .quantity button {
+      background-color: #B22222;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      font-size: 1.2em;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .cart-item .quantity button:hover {
+      background-color: #8B0000;
+    }
+
+    .cart-item .quantity p {
+      margin: 0 10px;
+      font-size: 1.2em;
+    }
+
+    /* Cart Total */
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.3em;
+      padding: 10px 0;
+      font-weight: bold;
+      border-top: 2px dashed #ddd;
+      margin-top: 10px;
+    }
+
+    .cart-total h3 {
+      margin: 0;
+      color: #8B0000;
+    }
+
+    #total-amount {
+      color: #8B0000;
+    }
+
+    /* Buttons */
+    .checkout-button, .clear-button {
+      background-color: #8B0000;
+      color: white;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 8px;
+      margin: 20px 0;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+    }
+
+    .checkout-button:hover, .clear-button:hover {
+      background-color: #B22222;
+    }
+
+    /* Receipt Footer */
+    .receipt-footer {
+      text-align: center;
+      font-size: 0.8em;
+      margin-top: 30px;
+      color: #888;
+    }
+
+    /* Dotted lines for receipt look */
+    .dotted-line {
+      border-top: 1px dotted #ddd;
+      margin: 20px 0;
+    }
+
+    /* Clear Cart Message */
+    .clear-cart-message {
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+      color: red;
+      font-size: 1.1em;
+      border-radius: 5px;
+    }
+
+    /* Remove Item Notification */
+    .remove-notification {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #8B0000;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 1.2em;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>BEN IBE FLOWERS</h1>
+  </header>
+
+  <div class="cart-container">
+    <h2 style="text-align: center;">Your Cart</h2>
+    
+    <!-- Cart Items -->
+    <div class="cart-items" id="cart-items">
+      <!-- Cart items will be dynamically inserted here by JavaScript -->
+    </div>
+
+    <!-- Dotted line separating items from the total -->
+    <div class="dotted-line"></div>
+
+    <!-- Cart Total -->
+    <div class="cart-total">
+      <h3>Total</h3>
+      <p id="total-amount">₱0</p>
+    </div>
+
+    <!-- Buttons -->
+    <button class="checkout-button" onclick="proceedToCheckout()">Proceed to Checkout</button>
+    <button class="clear-button" onclick="clearCart()">Clear Cart</button>
+
+    <!-- Clear Cart Message -->
+    <div class="clear-cart-message" id="clear-cart-message" style="display: none;">
+      Your cart has been cleared!
+    </div>
+
+    <!-- Receipt Footer -->
+    <div class="receipt-footer">
+      <p>Thank you for shopping with us! Visit again soon.</p>
+      <p>Powered by Ben Ibe Flowers</p>
+    </div>
+  </div>
+
+  <!-- Remove Item Notification -->
+  <div class="remove-notification" id="remove-notification">
+    Item removed from your cart!
+  </div>
+
+  <script>
+    // Function to display cart items from localStorage
+    function displayCart() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const cartItemsContainer = document.getElementById('cart-items');
+      let total = 0;
+      cartItemsContainer.innerHTML = ''; // Clear previous content
+
+      // Loop through cart items and add them to the page
+      cart.forEach(item => {
+        // If no quantity is defined, set it to 1
+        if (!item.quantity) {
+          item.quantity = 1;
+        }
+
+        const cartItem = document.createElement('div');
+        cartItem.classList.add('cart-item');
+        
+        cartItem.innerHTML = `
+          <div>
+            <h3>${item.name}</h3>
+            <p>₱${item.price}</p>
+          </div>
+          <div class="quantity">
+            <button onclick="changeQuantity('${item.name}', -1)">-</button>
+            <p id="quantity-${item.name}">${item.quantity}</p>
+            <button onclick="changeQuantity('${item.name}', 1)">+</button>
+          </div>
+        `;
+        
+        cartItemsContainer.appendChild(cartItem);
+        total += item.price * item.quantity; // Multiply price by quantity
+      });
+
+      // Update the total amount
+      document.getElementById('total-amount').innerText = `₱${total}`;
+    }
+
+    // Function to change quantity
+    function changeQuantity(name, change) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const itemIndex = cart.findIndex(item => item.name === name);
+
+      if (itemIndex !== -1) {
+        cart[itemIndex].quantity += change;
+
+        // If quantity is 0 or less, remove the item from the cart
+        if (cart[itemIndex].quantity <= 0) {
+          cart.splice(itemIndex, 1);
+          showRemoveNotification(); // Show the notification when item is removed
+        }
+
+        // Update localStorage and refresh the display
+        localStorage.setItem('cart', JSON.stringify(cart));
+        displayCart();
+      }
+    }
+
+    // Function to show item removed notification
+    function showRemoveNotification() {
+      const notification = document.getElementById('remove-notification');
+      notification.style.display = 'block';
+
+      // Hide the notification after 3 seconds
+      setTimeout(() => {
+        notification.style.display = 'none';
+      }, 3000);
+    }
+
+    // Function to clear the cart
+    function clearCart() {
+      localStorage.removeItem('cart');
+      document.getElementById('clear-cart-message').style.display = 'block'; // Show the clear cart message
+      displayCart(); // Refresh the cart display
+    }
+
+    // Function to proceed to checkout (Redirect to checkout page)
+    function proceedToCheckout() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+      // If the cart is empty, show a message
+      if (cart.length === 0) {
+        alert('Your cart is empty! Add some items before proceeding.');
+      } else {
+        // Proceed to the checkout page (you can change this URL)
+        window.location.href = 'checkout.html'; // Redirect to a checkout page (you need to create this page)
+      }
+    }
+
+    // Call displayCart function when the page loads
+    window.onload = displayCart;
+  </script>
+
+</body>
+</html>

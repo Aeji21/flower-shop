@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - BEN IBE FLOWERS</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      width: 100%;
+      background-color: #F5F5DC;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center; /* center nav items */
+      align-items: center;
+      padding: 20px 40px;
+      width: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      gap: 50px;
+    }
+
+    nav .logo {
+  height: 200px; /* bigger */
+  width: auto;   /* keep proportions */
+  justify-content: center;
+}
+
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: bold;
+      font-family: 'Helvetica', sans-serif;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: 0;
+      background-color: #D2B48C;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #B22222;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 140px auto 40px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2em;
+      margin-bottom: 30px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      background: #F5F5DC;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      align-items: center;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    form input, form textarea {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1em;
+      width: 100%;
+    }
+
+    form textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    form button {
+      padding: 12px;
+      background-color: #8B0000;
+      color: white;
+      font-size: 1em;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+    }
+
+    form button:hover {
+      background-color: #B22222;
+    }
+
+    /* Success notification */
+    #successMessage {
+      display: none;
+      margin-top: 15px;
+      color: green;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .info {
+      margin-top: 40px;
+      background: #F5F5DC;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 600px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .info p {
+      margin: 10px 0;
+      font-size: 1.1em;
+    }
+
+    .info strong {
+      color: #8B0000;
+    }
+
+    /* clickable links */
+    .info a {
+      color: #8B0000;
+      font-weight: bold;
+      text-decoration: none;
+      transition: color 0.3s, text-decoration 0.3s;
+    }
+
+    .info a:hover {
+      color: #B22222;
+      text-decoration: underline;
+    }
+
+    #map {
+      display: none;
+      margin-top: 20px;
+      width: 100%;
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    footer {
+    text-align: center; /* Center the text */
+    padding: 20px 0; /* Add some vertical padding */
+    background-color: #F5F5DC; /* Match the page background */
+    color: #8B0000; /* Optional: Dark red for consistency */
+    font-family: 'Helvetica', sans-serif;
+    font-weight: bold;
+  }
+
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <img src="images/logo.png" alt="BEN IBE FLOWERS Logo" class="logo">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="feature.html">Features</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="tel" placeholder="Contact Number" required>
+      <input type="email" placeholder="Email Address" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+      <p id="successMessage">✅ Message sent successfully!</p>
+    </form>
+
+    <div class="info">
+  <p>
+    <strong>Address:</strong> Ben Ibe Flowers, 4HMR+CRR, Angeles, 2009 Pampanga  
+    <a href="javascript:void(0);" id="toggleMap">(Click to view map)</a>
+  </p>
+  <p>
+    <strong>Phone:</strong> 
+    <a href="tel:09692008228">0969 200 8228</a>
+  </p>
+  <p>
+    <strong>Email:</strong> 
+    <a href="mailto:info@wendysflowershop.com">info@wendysflowershop.com</a>
+  </p>
+  <p>
+    <strong>Follow us:</strong> 
+    <a href="https://facebook.com" target="_blank">FB</a> | 
+    <a href="https://instagram.com" target="_blank">IG</a> | 
+    <a href="https://tiktok.com" target="_blank">TikTok</a>
+  </p>
+
+  <!-- hidden map -->
+  <iframe 
+    id="map"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3851.4500104896483!2d120.59200999999999!3d15.133611099999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f24f44c2f507%3A0xf61e215b08da7bfe!2sBen%20Ibe%20Flowers!5e0!3m2!1sen!2sph!4v1758017988040!5m2!1sen!2sph" 
+    width="600" 
+    height="450" 
+    style="border:0; display:none; border-radius:10px;" 
+    allowfullscreen 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+  </main>
+
+  <footer>
+  <p>&copy; 2025 Ben Ibe Flowers ~ SINCE 1985. <em>A Classy Gesture, Wrapped in Petals.</em> - All rights reserved.</p>
+</footer>
+
+  <script>
+    // Toggle map on click
+    document.getElementById("toggleMap").addEventListener("click", function() {
+    let map = document.getElementById("map");
+    if (map.style.display === "none" || map.style.display === "") {
+      map.style.display = "block";
+      this.textContent = "(Hide map)";
+    } else {
+      map.style.display = "none";
+      this.textContent = "(Click to view map)";
+    }
+  });
+
+    // Show success message on form submit
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // prevent actual submit
+      document.getElementById("successMessage").style.display = "block";
+      this.reset(); // clear form
+    });
+  </script>
+</body>
+</html>

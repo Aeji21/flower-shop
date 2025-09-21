@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEN IBE FLOWERS - PRODUCTS</title>
+  <!-- Google Fonts import -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Roboto:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+  <style>
+    /* Basic Reset */
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #F5F5DC; /* Light Beige */
+      overflow-x: hidden;
+      height: 100%;
+    }
+
+    main {
+  padding-top: 120px; /* adjust based on your nav height */
+}
+
+
+    /* Logo Styling */
+    .logo {
+      max-width: 100px;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Navigation Bar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background-color: #F5F5DC;
+      z-index: 2;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: #8B0000;
+      text-decoration: none;
+      padding: 5px 0;
+      font-weight: bold;
+      font-family: 'Helvetica', sans-serif;
+      position: relative;
+      transition: color 0.3s ease, width 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: 0;
+      background-color: #D2B48C;
+    }
+
+    nav ul li a:hover {
+      color: #B22222;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .cart-icon {
+      font-size: 2em;
+      color: #8B0000;
+      text-decoration: none;
+      padding: 10px;
+    }
+
+    .cart-icon:hover {
+      color: #B22222;
+      transform: scale(1.1);
+    }
+
+    /* View Cart Button */
+    .view-cart {
+      background-color: #8B0000;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .view-cart:hover {
+      background-color: beige;
+      color: #8B0000;
+    }
+
+    /* Controls */
+    .top-controls {
+      display: flex;
+      justify-content: flex-start;
+      gap: 20px;
+      margin: 140px 50px 20px;
+      align-items: center;
+    }
+
+    .top-controls input,
+    .top-controls select {
+      padding: 10px;
+      font-size: 1em;
+      width: 300px;
+    }
+
+    #search {
+      background-color: white;
+      color: #8B0000;
+      border: 1px solid #8B0000;
+      padding: 10px;
+      font-size: 1em;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+    }
+
+    #search:focus {
+      outline: none;
+      border-color: #B22222;
+      background-color: #F5F5DC;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      padding-top: 40px;
+      margin-bottom: 30px;
+    }
+
+    .product {
+      background-color: #F5F5DC;
+      border: 2px solid black;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 250px;
+      height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .product h3 {
+      margin: 10px 0;
+      font-size: 1.2em;
+    }
+
+    .product p {
+      font-size: 1.1em;
+      color: #8B0000;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background-color: #B22222;
+      color: white;
+      border: none;
+      padding: 10px;
+      font-size: 1em;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #D2B48C;
+      color: black;
+    }
+
+    /* Toast */
+    #toast {
+      visibility: hidden;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #8B0000;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 1.2em;
+      z-index: 9999;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    #toast.show {
+      visibility: visible;
+      animation: fadeInOut 3s;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .cart-empty-message {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      background-color: #FFEBEE;
+      color: #D32F2F;
+      font-size: 1.2em;
+      border: 2px dashed #D32F2F;
+      border-radius: 10px;
+      margin: 50px auto;
+      width: 60%;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 0;
+      background-color: #F5F5DC;
+      color: #8B0000;
+      font-family: 'Helvetica', sans-serif;
+      font-weight: bold;
+    }
+
+  .rating i {
+  font-size: 1.8em;
+  margin: 3px;
+  color: #ccc; /* grey by default */
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.rating i:hover {
+  transform: scale(1.2);
+}
+.rating i.selected {
+  color: red; /* red when selected */
+}
+.rating-text {
+  color: #8B0000;
+  font-size: 0.9em;
+}
+
+
+
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <img src="images/logo.png" alt="Wendy's Flower Shop Logo" class="logo">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="feature.html">Feature</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i></a>
+    </div>
+  </nav>
+</header>
+
+<div class="cart-empty-message" id="cart-empty-message">
+  Your cart is empty! Add some products to your cart.
+</div>
+
+<main>
+  <div class="top-controls">
+    <input type="text" id="search" placeholder="Search products..." oninput="searchProducts()">
+    <select id="sort-dropdown" onchange="sortProducts()">
+      <option value="name">Sort by</option>
+      <option value="price-low-to-high">Sort by Price: Low to High</option>
+      <option value="price-high-to-low">Sort by Price: High to Low</option>
+    </select>
+    <button class="view-cart" onclick="viewCart()">View Cart</button>
+  </div>
+
+  <h2 style="text-align: center; padding-top: 80px;">Our Bouquets</h2>
+
+  <div class="product-grid" id="product-list">
+    <div class="product" data-name="Roses Bouquet - 3 pcs" data-price="300">
+      <img src="images/flowers/flower1.png" alt="Roses Bouquet - 3 pcs">
+      <h3>Roses Bouquet - 3 pcs</h3>
+      <p>₱300</p>
+
+      <!-- ❤️ Font Awesome Heart Rating -->
+  <div class="rating" data-product="Roses Bouquet - 3 pcs">
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 1)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 2)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 3)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 4)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 5)"></i>
+  </div>
+  <small class="rating-text">❤️❤️❤️❤️❤️ (351 ratings)</small>
+
+      <button onclick="addToCart('Roses Bouquet - 3 pcs', 300)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-name="Assorted Bouquet Stargazer & Imported Roses" data-price="1200">
+      <img src="images/flowers/flower2.png" alt="Assorted Bouquet Stargazer Imported Roses">
+      <h3>Assorted Bouquet Stargazer & Imported Roses</h3>
+      <p>₱1,200</p>
+
+      <!-- ❤️ Font Awesome Heart Rating -->
+  <div class="rating" data-product="Roses Bouquet - 3 pcs">
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 1)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 2)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 3)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 4)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 5)"></i>
+  </div>
+  <small class="rating-text">❤️❤️❤️❤️🤍 (183 ratings)</small>
+
+      <button onclick="addToCart('Assorted Bouquet Stargazer & Imported Roses', 1200)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-name="Roses & Sunflower Bouquet" data-price="800">
+      <img src="images/flowers/flower3.png" alt="Roses & Sunflower Bouquet">
+      <h3>Roses & Sunflower Bouquet</h3>
+      <p>₱800</p>
+
+      <!-- ❤️ Font Awesome Heart Rating -->
+  <div class="rating" data-product="Roses Bouquet - 3 pcs">
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 1)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 2)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 3)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 4)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 5)"></i>
+  </div>
+  <small class="rating-text">❤️❤️❤️🤍🤍 (76 ratings)</small>
+
+      <button onclick="addToCart('Roses & Sunflower Bouquet', 800)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-name="Roses Bouquet - One Dozen" data-price="1000">
+      <img src="images/flowers/flower4.png" alt="Roses Bouquet One Dozen">
+      <h3>Roses Bouquet - One Dozen</h3>
+      <p>₱1,000</p>
+
+      <!-- ❤️ Font Awesome Heart Rating -->
+  <div class="rating" data-product="Roses Bouquet - 3 pcs">
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 1)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 2)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 3)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 4)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 5)"></i>
+  </div>
+  <small class="rating-text">❤️❤️❤️❤️🤍 (244 ratings)</small>
+
+      <button onclick="addToCart('Roses Bouquet - One Dozen', 1000)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-name="Stargazer Bouquet - 3 Stems" data-price="1800">
+      <img src="images/flowers/flower5.png" alt="Stargazer Bouquet - 3 Stems">
+      <h3>Stargazer Bouquet - 3 Stems</h3>
+      <p>₱1,800</p>
+
+      <!-- ❤️ Font Awesome Heart Rating -->
+  <div class="rating" data-product="Roses Bouquet - 3 pcs">
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 1)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 2)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 3)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 4)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 5)"></i>
+  </div>
+  <small class="rating-text">❤️❤️❤️❤️❤️ (298 ratings)</small>
+
+      <button onclick="addToCart('Stargazer Bouquet - 3 Stems', 1800)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-name="Roses Bouquet - Half Dozen" data-price="600">
+      <img src="images/flowers/flower6.png" alt="Roses Bouquet Half Dozen">
+      <h3>Roses Bouquet - Half Dozen</h3>
+      <p>₱600</p>
+
+      <!-- ❤️ Font Awesome Heart Rating -->
+  <div class="rating" data-product="Roses Bouquet - 3 pcs">
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 1)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 2)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 3)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 4)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 5)"></i>
+  </div>
+  <small class="rating-text">❤️❤️❤️🤍🤍 (94 ratings)</small>
+
+      <button onclick="addToCart('Roses Bouquet - Half Dozen', 600)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-name="Blue Bills Bouquet" data-price="1600">
+      <img src="images/flowers/flower7.png" alt="Blue Bills Bouquet">
+      <h3>Blue Bills Bouquet</h3>
+      <p>₱1,600</p>
+
+      <!-- ❤️ Font Awesome Heart Rating -->
+  <div class="rating" data-product="Roses Bouquet - 3 pcs">
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 1)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 2)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 3)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 4)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 5)"></i>
+  </div>
+  <small class="rating-text">❤️❤️❤️❤️🤍 (128 ratings)</small>
+
+      <button onclick="addToCart('Blue Bills Bouquet', 1600)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-name="Pink Fortune Bouquet" data-price="5000">
+      <img src="images/flowers/flower8.png" alt="Pink Fortune">
+      <h3>Pink Fortune Bouquet</h3>
+      <p>₱5,000</p>
+
+      <!-- ❤️ Font Awesome Heart Rating -->
+  <div class="rating" data-product="Roses Bouquet - 3 pcs">
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 1)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 2)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 3)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 4)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 5)"></i>
+  </div>
+  <small class="rating-text">❤️❤️❤️❤️🤍 (215 ratings)</small>
+
+      <button onclick="addToCart('Pink Fortune Bouquet', 5000)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-name="Blush of Romance Bundle" data-price="2300">
+      <img src="images/flowers/flower9.png" alt="Blush of Romance Bundle">
+      <h3>Blush of Romance Bundle</h3>
+      <p>₱2,300</p>
+
+      <!-- ❤️ Font Awesome Heart Rating -->
+  <div class="rating" data-product="Roses Bouquet - 3 pcs">
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 1)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 2)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 3)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 4)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 5)"></i>
+  </div>
+  <small class="rating-text">❤️❤️❤️❤️❤️ (276 ratings)</small>
+
+      <button onclick="addToCart('Blush of Romance Bundle', 2300)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-name="Dazzling Blue Bundle" data-price="2900">
+      <img src="images/flowers/flower10.png" alt="Dazzling Blue Bundle">
+      <h3>Dazzling Blue Bundle</h3>
+      <p>₱2,900</p>
+
+      <!-- ❤️ Font Awesome Heart Rating -->
+  <div class="rating" data-product="Roses Bouquet - 3 pcs">
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 1)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 2)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 3)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 4)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 5)"></i>
+  </div>
+  <small class="rating-text">❤️❤️❤️🤍🤍 (88 ratings)</small>
+
+      <button onclick="addToCart('Dazzling Blue Bundle', 2900)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-name="Forever In Our Hearts" data-price="6300">
+      <img src="images/flowers/flower11.png" alt="Forever In Our Hearts">
+      <h3>Forever In Our Hearts</h3>
+      <p>₱6,300</p>
+
+      <!-- ❤️ Font Awesome Heart Rating -->
+  <div class="rating" data-product="Roses Bouquet - 3 pcs">
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 1)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 2)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 3)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 4)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 5)"></i>
+  </div>
+  <small class="rating-text">❤️❤️❤️❤️🤍 (159 ratings)</small>
+
+      <button onclick="addToCart('Forever In Our Hearts', 6300)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-name="Maison Des Fleurs" data-price="6188">
+      <img src="images/flowers/flower12.png" alt="Maison Des Fleurs">
+      <h3>Maison Des Fleurs</h3>
+      <p>₱6,188</p>
+
+      <!-- ❤️ Font Awesome Heart Rating -->
+  <div class="rating" data-product="Roses Bouquet - 3 pcs">
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 1)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 2)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 3)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 4)"></i>
+    <i class="fa-regular fa-heart" onclick="rateProduct(this, 5)"></i>
+  </div>
+  <small class="rating-text">❤️❤️❤️❤️🤍 (134 ratings)</small>
+      <button onclick="addToCart('Maison Des Fleurs', 6188)">Add to Cart</button>
+    </div>
+
+    <div id="toast">
+      <span id="toast-message">Item added to cart</span>
+    </div>
+  </div>
+
+  <footer>
+  <p>&copy; 2025 Ben Ibe Flowers ~ SINCE 1985. <em>A Classy Gesture, Wrapped in Petals.</em> - All rights reserved.</p>
+</footer>
+
+</main>
+
+<script src="https://kit.fontawesome.com/a076d05399.js"></script>
+<script>
+  function sortProducts() {
+    const sortValue = document.getElementById('sort-dropdown').value;
+    const products = Array.from(document.querySelectorAll('.product'));
+    
+    if (sortValue === "name") {
+      products.sort((a, b) => a.querySelector('h3').innerText.localeCompare(b.querySelector('h3').innerText));
+    } else if (sortValue === "price-low-to-high") {
+      products.sort((a, b) => parseInt(a.dataset.price) - parseInt(b.dataset.price));
+    } else if (sortValue === "price-high-to-low") {
+      products.sort((a, b) => parseInt(b.dataset.price) - parseInt(a.dataset.price));
+    }
+
+    const productList = document.getElementById('product-list');
+    productList.innerHTML = '';
+    products.forEach(product => productList.appendChild(product));
+  }
+
+  function searchProducts() {
+    const searchValue = document.getElementById('search').value.toLowerCase(); 
+    const products = document.querySelectorAll('.product'); 
+
+    products.forEach(product => {
+      const productName = product.querySelector('h3').innerText.toLowerCase();
+      product.style.display = productName.includes(searchValue) ? 'block' : 'none';
+    });
+  }
+
+  function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.push({ name, price });
+    localStorage.setItem('cart', JSON.stringify(cart));
+    showToast(name);
+  }
+
+  function showToast(itemName) {
+    const toast = document.getElementById("toast");
+    const toastMessage = document.getElementById("toast-message");
+    toastMessage.innerText = `${itemName} has been added to your cart.`;
+
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 3000);
+  }
+
+  function viewCart() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    if (cart.length === 0) {
+      alert('Your cart is empty!');
+      return;
+    }
+    window.location.href = "cart.html"; 
+  }
+
+  function rateProduct(el, rating) {
+  const ratingDiv = el.parentElement;
+  const product = ratingDiv.dataset.product;
+
+  // Reset all hearts
+  ratingDiv.querySelectorAll("i").forEach(icon => {
+    icon.classList.remove("fa-solid", "fa-heart", "selected");
+    icon.classList.add("fa-regular", "fa-heart");
+    icon.style.color = "#ccc";
+  });
+
+  // Fill selected hearts
+  for (let i = 0; i < rating; i++) {
+    ratingDiv.children[i].classList.remove("fa-regular");
+    ratingDiv.children[i].classList.add("fa-solid", "selected");
+    ratingDiv.children[i].style.color = "red";
+  }
+
+  // Save rating in localStorage
+  let ratings = JSON.parse(localStorage.getItem('ratings')) || {};
+  ratings[product] = rating;
+  localStorage.setItem('ratings', JSON.stringify(ratings));
+
+  // Update text message
+  const ratingText = ratingDiv.nextElementSibling;
+  const levels = ["Needs Growth", "Getting Better", "Pretty Bloom", "Lovely Choice", "Perfect Bloom!"];
+  ratingText.innerText = `Rated: ${levels[rating-1]}`;
+}
+
+
+
+</script>
+</body>
+</html>
